@@ -21,6 +21,13 @@ WHERE la.id IS NULL;
 -- Review this result set manually. Every member_id returned here is
 -- unassigned to a package and should be removed from staging (Step 2)
 -- before you build the update payload.
+ALTER TABLE temporary.member_attendance_update2
+    ADD COLUMN batch_id TEXT,
+    ADD COLUMN final_package_id TEXT;
+
+UPDATE temporary.member_attendance_update2 a
+SET final_package_id = la.item_id
+FROM livelihood_assignment la WHERE la.enterprise_assignment_eligible_members ILIKE '%' || a.member_id || '%';
 
 
 -- ============================================================================
@@ -52,9 +59,9 @@ WHERE la.id IS NULL;
 -- ============================================================================
 -- STEP 3: BACKUP
 -- ============================================================================
-
+DROP TABLE bak.livelihood_batch_creation_06_09_2026_bracjira_3886;
 SELECT lbc.*
-INTO bak.livelihood_batch_creation_26_07_2026_bracjira_2589
+INTO bak.livelihood_batch_creation_06_09_2026_bracjira_3886
 FROM livelihood_batch_creation lbc
 WHERE lbc.id IN (SELECT DISTINCT batch_id FROM temporary.member_data_for_batch);
 

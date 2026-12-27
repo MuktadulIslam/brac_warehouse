@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="SqlDialectMappings">
+    <file url="file://$PROJECT_DIR$/aim_achivement_report_verifications.sql" dialect="PostgreSQL" />
+    <file url="file://$PROJECT_DIR$/c4/add_members_who_have_attendance_but_not_in_batch.sql" dialect="PostgreSQL" />
+    <file url="file://$PROJECT_DIR$/c4/hhm_eligibility_check.sql" dialect="PostgreSQL" />
+    <file url="file://$PROJECT_DIR$/c4/table_details_with_null_text.sql" dialect="PostgreSQL" />
     <file url="file://$PROJECT_DIR$/cr/BRAC_8232_ParticipantsDropoutCriteria.sql" dialect="PostgreSQL" />
     <file url="file://$PROJECT_DIR$/cr/Brac_8233_Code_for_session.sql" dialect="PostgreSQL" />
+    <file url="file://$PROJECT_DIR$/duplicate_event_plan_removal.sql" dialect="PostgreSQL" />
+    <file url="file://$PROJECT_DIR$/epm.sql" dialect="PostgreSQL" />
+    <file url="file://$PROJECT_DIR$/find_out_a_id.sql" dialect="PostgreSQL" />
     <file url="file://$PROJECT_DIR$/qa_support/c3_eligible_livelihood_track.sql" dialect="PostgreSQL" />
     <file url="file://$PROJECT_DIR$/qa_support/hhm_support_track.sql" dialect="PostgreSQL" />
     <file url="file://$PROJECT_DIR$/qa_support/jira-brac-7923.sql" dialect="PostgreSQL" />
@@ -17,27 +24,22 @@
     <file url="file://$PROJECT_DIR$/report/participant_group_member_eligibility_report_updated.sql" dialect="PostgreSQL" />
     <file url="file://$PROJECT_DIR$/staging/fact_session_wise_member_attendance.sql" dialect="PostgreSQL" />
     <file url="file://$PROJECT_DIR$/to_kill_all_process.sql" dialect="PostgreSQL" />
-    <file url="file://$PROJECT_DIR$/warehouse_query/asset_enterprise_data.sql" dialect="PostgreSQL" />
-    <file url="file://$PROJECT_DIR$/warehouse_query/c3_livelihood_eligible_participants.sql" dialect="PostgreSQL" />
-    <file url="file://$PROJECT_DIR$/warehouse_query/dim_fiscal_year.sql" dialect="PostgreSQL" />
-    <file url="file://$PROJECT_DIR$/warehouse_query/livelihood_batch_details.sql" dialect="PostgreSQL" />
-    <file url="file://$PROJECT_DIR$/warehouse_query/livelihood_batch_member_attendance_session_wise.sql" dialect="PostgreSQL" />
-    <file url="file://$PROJECT_DIR$/warehouse_query/livelihood_batch_participants.sql" dialect="PostgreSQL" />
-    <file url="file://$PROJECT_DIR$/warehouse_query/livelihood_batch_session_attendance_data.sql" dialect="PostgreSQL" />
-    <file url="file://$PROJECT_DIR$/warehouse_query/livelihood_batch_session_wise_member_attendance.sql" dialect="PostgreSQL" />
-    <file url="file://$PROJECT_DIR$/warehouse_query/livelihood_batch_wise_session.sql" dialect="PostgreSQL" />
-    <file url="file://$PROJECT_DIR$/warehouse_query/livelihood_branch_target.sql" dialect="PostgreSQL" />
-    <file url="file://$PROJECT_DIR$/warehouse_query/livelihood_club_target.sql" dialect="PostgreSQL" />
-    <file url="file://$PROJECT_DIR$/warehouse_query/livelihood_club_wise_assigned_members.sql" dialect="PostgreSQL" />
-    <file url="file://$PROJECT_DIR$/warehouse_query/livelihood_distribution_asset_transfer.sql" dialect="PostgreSQL" />
-    <file url="file://$PROJECT_DIR$/warehouse_query/livelihood_distribution_eligible_participants.sql" dialect="PostgreSQL" />
-    <file url="file://$PROJECT_DIR$/warehouse_query/livelihood_distribution_member_exclude_include_data.sql" dialect="PostgreSQL" />
-    <file url="file://$PROJECT_DIR$/warehouse_query/livelihood_eligible_participants.sql" dialect="PostgreSQL" />
-    <file url="file://$PROJECT_DIR$/warehouse_query/livelihood_member_wise_asset_distribution.sql" dialect="PostgreSQL" />
-    <file url="file://$PROJECT_DIR$/warehouse_query/livelihood_regular_distribution_eligible_participants.sql" dialect="PostgreSQL" />
-    <file url="file://$PROJECT_DIR$/warehouse_query/livelihood_tvet_enterprise.sql" dialect="PostgreSQL" />
-    <file url="file://$PROJECT_DIR$/warehouse_query/livelihood_tvet_enterprise_assigned_members.sql" dialect="PostgreSQL" />
+    <file url="file://$PROJECT_DIR$/warehouse_query/adding_member_event_plan_member.sql" dialect="PostgreSQL" />
+    <file url="file://$PROJECT_DIR$/warehouse_query/age_and_age_group_update_from_hhm.sql" dialect="PostgreSQL" />
+    <file url="file://$PROJECT_DIR$/warehouse_query/aim_c3_tp4_pdm_v3_plwd_status_update.sql" dialect="PostgreSQL" />
+    <file url="file://$PROJECT_DIR$/warehouse_query/community_split.sql" dialect="PostgreSQL" />
+    <file url="file://$PROJECT_DIR$/warehouse_query/duplicate_in_enrollment.sql" dialect="PostgreSQL" />
+    <file url="file://$PROJECT_DIR$/warehouse_query/enrollment.sql" dialect="PostgreSQL" />
+    <file url="file://$PROJECT_DIR$/warehouse_query/false_event_session_member_data.sql" dialect="PostgreSQL" />
+    <file url="file://$PROJECT_DIR$/warehouse_query/hhm_details.sql" dialect="PostgreSQL" />
+    <file url="file://$PROJECT_DIR$/warehouse_query/hhm_enrollment_name_alignment.sql" dialect="PostgreSQL" />
+    <file url="file://$PROJECT_DIR$/warehouse_query/hhm_update_with_enrollment.sql" dialect="PostgreSQL" />
     <file url="file://$PROJECT_DIR$/warehouse_query/office_hierarchy.sql" dialect="PostgreSQL" />
     <file url="file://$PROJECT_DIR$/warehouse_query/office_project_mapping_hierarchy.sql" dialect="PostgreSQL" />
+    <file url="file://$PROJECT_DIR$/warehouse_query/pgm_to_pge_____pge_to_pgm.sql" dialect="PostgreSQL" />
+    <file url="file://$PROJECT_DIR$/warehouse_query/remove_duplicate_from_aim_enrollment.sql" dialect="PostgreSQL" />
+    <file url="file://$PROJECT_DIR$/warehouse_query/remove_duplicate_youth_advocates_recruitment.sql" dialect="PostgreSQL" />
+    <file url="file://$PROJECT_DIR$/warehouse_query/update_c4_lh_batch_session_attendance.sql" dialect="PostgreSQL" />
+    <file url="file://$PROJECT_DIR$/warehouse_query/update_livelihood_batch_session_attendance.sql" dialect="PostgreSQL" />
   </component>
 </project>

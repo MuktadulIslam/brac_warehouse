@@ -1,3 +1,14 @@
+ALTER TABLE temporary.member_attendance_update2
+    ADD COLUMN member_id TEXT,
+    ADD COLUMN old_package_id TEXT,
+    ADD COLUMN new_package_id TEXT,
+    ADD COLUMN club_id TEXT;
+
+UPDATE temporary.member_attendance_update2 wp
+SET member_id = gmp.id
+FROM group_member_participant gmp
+WHERE wp.participant_id = gmp.member_serial;
+
 -------------------------------------******** Preview ********-------------------------------------
 WITH members_to_add AS (SELECT sa.id                                       AS sa_id,
                                sa.participants                             AS current_participants,
@@ -76,6 +87,16 @@ SELECT b.member_id, es.name as session_type, sa.id as session_id,
        lbc.id as batch_id, sa.participants ilike '%' || b.member_id || '%' as is_present
 FROM temporary.member_attendance_update2 b
 JOIN livelihood_batch_creation lbc ON lbc.batch_participants ILIKE '%' || b.member_id || '%'
+LEFT JOIN session_attendance sa ON sa.batch = lbc.id
+LEFT JOIN event_session es ON es.id = sa.session;
+
+SELECT b.member_id, b."Batch Name", es.name as session_type, sa.id as session_id,
+       row_number() over (PARTITION BY member_id, batch, sa.session ORDER BY  sa.create_time ASC) session_no,
+       lbc.id as batch_id, sa.participants ilike '%' || b.member_id || '%' as is_present,
+       lbc.batch_participants ILIKE '%' || b.member_id || '%' is_batch_participant
+FROM temporary.member_attendance_update2 b
+-- JOIN livelihood_batch_creation lbc ON lbc.batch_participants ILIKE '%' || b.member_id || '%'
+JOIN livelihood_batch_creation lbc ON lbc.id = b."Batch ID (To be filled by IT)"
 LEFT JOIN session_attendance sa ON sa.batch = lbc.id
 LEFT JOIN event_session es ON es.id = sa.session;
 

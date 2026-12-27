@@ -120,6 +120,52 @@ JOIN member_event_counts mec ON mec.member_id = ed.member_id
 ORDER BY ed.member_id;
 -- DROP TABLE temporary.duplicate_event_plan_member;
 
+
+
+
+
+
+
+WITH epm_details AS (SELECT epm.member_id,
+                            e.event_name,
+                            es.event_id,
+                            count(es.id) as total_session_count,
+                            string_agg(es.id,',') session_ids,
+                            string_agg(epm.id,',') epm_ids,
+                            string_agg(es.name,',') session_names,
+                            string_agg(distinct pgt.name,',') group_type
+                     FROM cohort4_event_plan_member_view epm
+                              JOIN event_plan ep ON ep.id = epm.event_plan_id
+                              JOIN event_session_for_user esfu ON esfu.id = ep.event_session_for_user_id
+                              JOIN event_session es ON es.id = esfu.event_session_id
+                            JOIN participant_group_type pgt ON pgt.id = es.group_type_id
+                              JOIN event e ON e.id = es.event_id
+                     WHERE e.event_name ILIKE '%Curriculum%'
+                     GROUP BY epm.member_id, e.event_name, es.event_id),
+
+     member_event_counts AS (SELECT member_id, COUNT(DISTINCT event_id) AS event_count
+                              FROM epm_details
+                              GROUP BY member_id
+                              HAVING COUNT(DISTINCT event_id) > 1),
+
+    pgm AS (SELECT pgm.member_id, pgt.name as group_type_name FROM participant_group_member pgm
+                     JOIN participant_group pg ON pg.id = pgm.group_id
+                     JOIN participant_group_type pgt ON pg.participant_group_type_id = pgt.id
+                     JOIN fiscal_year fy ON fy.id = pgm.fiscal_year_id
+                     WHERE fy.name = 'Cohort 4' AND pgt.name IN ('AG', 'YW', 'EA', 'VYA'))
+
+SELECT ed.*,
+       mec.event_count,
+       pgm.group_type_name,
+       e2.c4b_age_group,
+       ed.event_name ILIKE '%' || pgm.group_type_name || '%' as will_keep,
+       ed.group_type ILIKE '%' || pgm.group_type_name || '%' as will_keep2
+FROM epm_details ed
+JOIN member_event_counts mec ON mec.member_id = ed.member_id
+LEFT JOIN pgm ON pgm.member_id = ed.member_id
+LEFT JOIN aim_c4_enrollment e2 ON e2.item_id = ed.member_id
+ORDER BY ed.member_id;
+
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 -- Step-2:  Member id's with false event tag
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------

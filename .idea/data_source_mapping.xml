@@ -1,17 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="DataSourcePerFileMappings">
-    <file url="file://$APPLICATION_CONFIG_DIR$/consoles/db/26031ce2-fa6a-4c05-bf02-4379ad2b5354/console.sql" value="26031ce2-fa6a-4c05-bf02-4379ad2b5354" />
-    <file url="file://$APPLICATION_CONFIG_DIR$/consoles/db/5117e435-0cd2-4b7d-a991-dac097b424ff/console.sql" value="5117e435-0cd2-4b7d-a991-dac097b424ff" />
-    <file url="file://$APPLICATION_CONFIG_DIR$/consoles/db/61351561-12ee-46b7-9e33-7164305bf434/console.sql" value="61351561-12ee-46b7-9e33-7164305bf434" />
-    <file url="file://$APPLICATION_CONFIG_DIR$/consoles/db/61351561-12ee-46b7-9e33-7164305bf434/console_1.sql" value="61351561-12ee-46b7-9e33-7164305bf434" />
-    <file url="file://$APPLICATION_CONFIG_DIR$/consoles/db/61351561-12ee-46b7-9e33-7164305bf434/console_2.sql" value="61351561-12ee-46b7-9e33-7164305bf434" />
-    <file url="file://$APPLICATION_CONFIG_DIR$/consoles/db/61351561-12ee-46b7-9e33-7164305bf434/console_3.sql" value="61351561-12ee-46b7-9e33-7164305bf434" />
-    <file url="file://$APPLICATION_CONFIG_DIR$/consoles/db/61351561-12ee-46b7-9e33-7164305bf434/console_4.sql" value="61351561-12ee-46b7-9e33-7164305bf434" />
-    <file url="file://$APPLICATION_CONFIG_DIR$/consoles/db/61351561-12ee-46b7-9e33-7164305bf434/console_5.sql" value="61351561-12ee-46b7-9e33-7164305bf434" />
+    <file url="file://$PROJECT_DIR$/aim_achivement_report_verifications.sql" value="61351561-12ee-46b7-9e33-7164305bf434" />
+    <file url="file://$PROJECT_DIR$/c4/add_members_who_have_attendance_but_not_in_batch.sql" value="f53835b5-e5aa-4c07-a3a9-a408bbc21bd9" />
+    <file url="file://$PROJECT_DIR$/c4/hhm_eligibility_check.sql" value="f53835b5-e5aa-4c07-a3a9-a408bbc21bd9" />
+    <file url="file://$PROJECT_DIR$/c4/table_details_with_null_text.sql" value="f53835b5-e5aa-4c07-a3a9-a408bbc21bd9" />
     <file url="file://$PROJECT_DIR$/cr/BRAC_8232_ParticipantsDropoutCriteria.sql" value="61351561-12ee-46b7-9e33-7164305bf434" />
     <file url="file://$PROJECT_DIR$/cr/Brac_8233_Code_for_session.sql" value="26031ce2-fa6a-4c05-bf02-4379ad2b5354" />
-    <file url="file://$PROJECT_DIR$/qa_support/jira-brac-7931.sql" value="b1cb730d-211a-4a46-bf4d-0bfe8b86ab92" />
+    <file url="file://$PROJECT_DIR$/duplicate_event_plan_removal.sql" value="f53835b5-e5aa-4c07-a3a9-a408bbc21bd9" />
+    <file url="file://$PROJECT_DIR$/epm.sql" value="26031ce2-fa6a-4c05-bf02-4379ad2b5354" />
+    <file url="file://$PROJECT_DIR$/find_out_a_id.sql" value="26031ce2-fa6a-4c05-bf02-4379ad2b5354" />
     <file url="file://$PROJECT_DIR$/report/Pathway.sql" value="61351561-12ee-46b7-9e33-7164305bf434" />
     <file url="file://$PROJECT_DIR$/report/c3_livelihood_assignment_final_query.sql" value="26031ce2-fa6a-4c05-bf02-4379ad2b5354" />
     <file url="file://$PROJECT_DIR$/report/country_with_EA_AG_YW_VYA_gorup_type_count.sql" value="26031ce2-fa6a-4c05-bf02-4379ad2b5354" />
@@ -20,5 +18,20 @@
     <file url="file://$PROJECT_DIR$/report/participant_group_member_eligibility_report_updated.sql" value="61351561-12ee-46b7-9e33-7164305bf434" />
     <file url="file://$PROJECT_DIR$/staging/fact_session_wise_member_attendance.sql" value="26031ce2-fa6a-4c05-bf02-4379ad2b5354" />
     <file url="file://$PROJECT_DIR$/to_kill_all_process.sql" value="61351561-12ee-46b7-9e33-7164305bf434" />
+    <file url="file://$PROJECT_DIR$/warehouse_query/adding_member_event_plan_member.sql" value="f53835b5-e5aa-4c07-a3a9-a408bbc21bd9" />
+    <file url="file://$PROJECT_DIR$/warehouse_query/age_and_age_group_update_from_hhm.sql" value="f53835b5-e5aa-4c07-a3a9-a408bbc21bd9" />
+    <file url="file://$PROJECT_DIR$/warehouse_query/aim_c3_tp4_pdm_v3_plwd_status_update.sql" value="f53835b5-e5aa-4c07-a3a9-a408bbc21bd9" />
+    <file url="file://$PROJECT_DIR$/warehouse_query/community_split.sql" value="f53835b5-e5aa-4c07-a3a9-a408bbc21bd9" />
+    <file url="file://$PROJECT_DIR$/warehouse_query/duplicate_in_enrollment.sql" value="f53835b5-e5aa-4c07-a3a9-a408bbc21bd9" />
+    <file url="file://$PROJECT_DIR$/warehouse_query/enrollment.sql" value="f53835b5-e5aa-4c07-a3a9-a408bbc21bd9" />
+    <file url="file://$PROJECT_DIR$/warehouse_query/false_event_session_member_data.sql" value="f53835b5-e5aa-4c07-a3a9-a408bbc21bd9" />
+    <file url="file://$PROJECT_DIR$/warehouse_query/hhm_details.sql" value="61351561-12ee-46b7-9e33-7164305bf434" />
+    <file url="file://$PROJECT_DIR$/warehouse_query/hhm_enrollment_name_alignment.sql" value="f53835b5-e5aa-4c07-a3a9-a408bbc21bd9" />
+    <file url="file://$PROJECT_DIR$/warehouse_query/hhm_update_with_enrollment.sql" value="f53835b5-e5aa-4c07-a3a9-a408bbc21bd9" />
+    <file url="file://$PROJECT_DIR$/warehouse_query/pgm_to_pge_____pge_to_pgm.sql" value="f53835b5-e5aa-4c07-a3a9-a408bbc21bd9" />
+    <file url="file://$PROJECT_DIR$/warehouse_query/remove_duplicate_from_aim_enrollment.sql" value="f53835b5-e5aa-4c07-a3a9-a408bbc21bd9" />
+    <file url="file://$PROJECT_DIR$/warehouse_query/remove_duplicate_youth_advocates_recruitment.sql" value="f53835b5-e5aa-4c07-a3a9-a408bbc21bd9" />
+    <file url="file://$PROJECT_DIR$/warehouse_query/update_c4_lh_batch_session_attendance.sql" value="f53835b5-e5aa-4c07-a3a9-a408bbc21bd9" />
+    <file url="file://$PROJECT_DIR$/warehouse_query/update_livelihood_batch_session_attendance.sql" value="f53835b5-e5aa-4c07-a3a9-a408bbc21bd9" />
   </component>
 </project>

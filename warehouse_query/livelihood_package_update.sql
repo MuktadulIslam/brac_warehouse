@@ -1,32 +1,32 @@
 -------------------------------------******** Data Preparation ********-------------------------------------
-ALTER TABLE temporary.package_change_bracjira_3113
+ALTER TABLE temporary.member_package_update
     ADD COLUMN member_id TEXT,
     ADD COLUMN old_package_id TEXT,
     ADD COLUMN new_package_id TEXT,
     ADD COLUMN club_id TEXT;
 
-UPDATE temporary.package_change_bracjira_3113 wp
+UPDATE temporary.member_package_update wp
 SET member_id = gmp.id
 FROM group_member_participant gmp
 WHERE wp.participant_id = gmp.member_serial;
 
-UPDATE temporary.package_change_bracjira_3113 wp
+UPDATE temporary.member_package_update wp
 SET club_id = pgm.club_id
 FROM (SELECT distinct member_id, service_point_id as club_id  FROM participant_group_member pgm JOIN participant_group pg ON pg.id = pgm.group_id) pgm
 WHERE pgm.member_id = wp.member_id;
 
-UPDATE temporary.package_change_bracjira_3113
+UPDATE temporary.member_package_update
 SET stl_remarks = 'Package is already transferred. So we can not update the package'
 FROM asset_transfer at WHERE at.item_id = member_id AND stl_remarks IS NULL;
 
-UPDATE temporary.package_change_bracjira_3113 wp
+UPDATE temporary.member_package_update wp
     SET stl_remarks = 'New package is already assigned'
 FROM livelihood_assignment la WHERE la.enterprise_assignment_eligible_members ILIKE '%' || member_id || '%' AND wp.new_package_id = la.item_id;
 
 
-DELETE FROM temporary.package_change_bracjira_3113 where  participant_id in ('PT00479369', 'PT00413791', 'PT00401707');
+DELETE FROM temporary.member_package_update where  participant_id in ('PT00479369', 'PT00413791', 'PT00401707');
 
--- DROP TABLE temporary.package_change_bracjira_3113;
+-- DROP TABLE temporary.member_package_update;
 CREATE TABLE temporary.package_change_bracjira_3204 AS
 SELECT *
 FROM (
@@ -36,11 +36,11 @@ FROM (
 
 
 
-SELECT * FROM temporary.package_change_bracjira_3113;
-SELECT distinct right_assigned_package FROM temporary.package_change_bracjira_3113;
+SELECT * FROM temporary.member_package_update;
+SELECT distinct right_assigned_package FROM temporary.member_package_update;
 SELECT id, enterprise_name FROM enterprise where fiscal_year_id = '48494271233d49c184873d4d321f07ee';
 
-SELECT distinct fiscal_year_id FROM temporary.package_change_bracjira_3113 a LEFT JOIN house_hold_member hhm ON hhm.id = a.member_id;
+SELECT distinct fiscal_year_id FROM temporary.member_package_update a LEFT JOIN house_hold_member hhm ON hhm.id = a.member_id;
 
 
 -- 1A:2female Goat
@@ -74,7 +74,7 @@ SELECT distinct member_id, participant_id FROM temporary.member_package_update  
 JOIN asset_transfer at ON at.item_id = mpu.member_id
 
 -------------------------------------******** Validation Before Update ********-------------------------------------
-SELECT * FROM temporary.package_change_bracjira_3113 wp
+SELECT * FROM temporary.member_package_update wp
 JOIN asset_transfer at ON at.item_id = wp.member_id;    -- PT00450198
 
 -- SELECT participant_id, member_name, total_fisrt_asset_given, total_second_asset_given, total_input_asset_given
@@ -85,7 +85,7 @@ JOIN asset_transfer at ON at.item_id = wp.member_id;    -- PT00450198
 -------------------------------------******** Preview ********-------------------------------------
 CREATE TABLE bak.tmp_orphan_groups_06_07_2026 AS
 WITH orphans AS (SELECT a.member_id::text AS member_id, a.club_id, a.new_package_id
-                 FROM temporary.package_change_bracjira_3113 a
+                 FROM temporary.member_package_update a
                           LEFT JOIN livelihood_assignment la
                                     ON la.enterprise_assignment_eligible_members ILIKE '%' || a.member_id::text || '%'
                                         AND a.new_package_id = la.item_id
